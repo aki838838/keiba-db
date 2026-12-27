@@ -1,7 +1,7 @@
 {
  "id": "./keiba-db.html",
- "name": "床帳 競馬予想データベース",
- "short_name": "床帳",
+ "name": "競馬データ",
+ "short_name": "競馬データ",
  "start_url": "./keiba-db.html",
  "scope": "./",
  "display": "standalone",

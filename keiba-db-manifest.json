@@ -1,0 +1,37 @@
+{
+ "id": "./keiba-db.html",
+ "name": "床帳 競馬予想データベース",
+ "short_name": "床帳",
+ "start_url": "./keiba-db.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#9FD4FF",
+ "theme_color": "#1E7F50",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "keiba-db-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "keiba-db-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "keiba-db-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "keiba-db-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

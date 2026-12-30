@@ -1151,7 +1151,7 @@ const anRes=r=>(yearRes(r)?.top||[]).map(n=>r.horses.find(h=>h.name===n)).filter
 function anStat(){const o={n:0,ax:0,hit:0,amt:0,back:0,wait:0};for(const[k,v]of Object.entries(anAll())){if(!v.saved)continue;const b=betOf(k);if(!b||b.skip)continue;const x=hist()[k],T=x?.pos?top3(x):[];if(T.length<3){o.wait++;continue}const y=yenN(b.payout)||0;o.n++;o.ax+=T.some(h=>+h[0]===+b.axis);o.hit+=y>0;o.amt+=b.amt||0;o.back+=y}return o}
 function anHTML(r){const k=wkKey(r),a=anOf(k),z=anPick(r),c=SIM[k],b=betOf(k),L=byNum(r).filter(h=>!isOut(r,h)),nm=n=>r.horses.find(h=>+h.num===n),mine=a.saved&&b,s=anStat(),over=hasRes(k)||started(r),lock=mine&&over,prac=!mine&&over;
   if(L.some(h=>!has(h.num)))return'<section class="stp"><h2>穴馬の買い目</h2><p>馬番がまだ決まっていません。枠順が出たデータを入れると使えます。</p></section>';
-  if(!c)return`<section class="stp"><h2>穴馬の買い目</h2><p>${simNo(r)||'シミュレーションを計算しています。少し待ってください。'}</p></section>`;
+  if(!c)return`<section class="stp"><h2>穴馬の買い目</h2><p>${simNo(r)||(simErr?'計算が止まりました：'+esc(simErr):'シミュレーションを計算しています。少し待ってください。')}</p></section>`;
   const rk=n=>ranks(k)[nm(n)?.name]||'',mxp=Math.max(...L.map(h=>z.p(+h.num)??0),.01),bar=n=>`<span class="anb"><i style="width:${((z.p(n)??0)/mxp*100).toFixed(0)}%"></i></span>`,pc=n=>z.p(n)===null?'なし':simPct(z.p(n)),bt=(t,n,on)=>`<button data-an="${t}" data-n="${n}" data-k="${esc(k)}" aria-pressed="${on}" ${lock?'disabled':''}><b>${n}</b><small>${esc(nm(n)?.name||'')}</small><strong>${pc(n)}</strong>${bar(n)}</button>`,rw=(t,n,on)=>`<button class="anr" data-an="${t}" data-n="${n}" data-k="${esc(k)}" aria-pressed="${on}" ${lock?'disabled':''}>${cap(nm(n))}<span class="ann"><b>${esc(nm(n)?.name||'')}</b>${rk(n)?`<i class="rk ${rk(n)}">${rk(n)}</i>`:''}${bar(n)}</span><strong>${pc(n)}</strong></button>`,byP=[...z.sv].sort((x,y)=>(z.p(y)??-1)-(z.p(x)??-1)||x-y),ot=byP.filter(n=>n!==z.ax),nR=L.filter(h=>ranks(k)[h.name]).length,
   T=hist()[k]?.pos?top3(hist()[k]):anRes(r),res=T.length>=3&&mine?`<p class="msg ${T.some(h=>+h[0]===+b.axis)?'okm':''}"><b>${b.skip?'見送ったレースです。':`軸の${esc(b.axis)}番は${T.some(h=>+h[0]===+b.axis)?'3着内に来ました':'3着内に来ませんでした'}。`}</b><br>結果は${T.map(h=>h[0]).join('-')}。払戻は「ABC予想」の画面で入れます。</p>`:'';
   return`${prac?'<p class="msg">終わったレースなので、練習です。買い目を組んで試せますが、成績には入りません。</p>':''}${mine?`<section class="stp"><h2>控えた買い目</h2>${b.skip?'<p><b>見送り</b></p>':`<p class="ank"><b>${esc(b.combos)}</b><span>3連複${(b.amt||0)/100}点×100円＝${(b.amt||0).toLocaleString()}円</span></p>`}${res}<div class="acts">${b.skip?'':`<button class="btn p" data-ancopy="${esc(b.combos)}">買い目をコピー</button><a class="btn" href="${ipatU(r)[0]}" target="_blank" rel="noopener">即PATを開く</a>`}</div>${lock?'':'<p class="nt">下で選び直して、もう一度控えると入れ替わります。</p>'}</section>`:''}
@@ -1170,7 +1170,7 @@ function anTap(d){const a=anOf(d.k),n=+d.n,t=d.an,r=raceFind(x=>wkKey(x)===d.k);
   if(!anSet(d.k,a))toast('スマホに保存できませんでした');render(true)}
 function anSave(d){const r=raceFind(x=>wkKey(x)===d.k);if(!r)return;const z=anPick(r),sk=d.ansave==='skip';if(!sk&&!z.ok)return;const h=r.horses.find(x=>+x.num===z.ax),o=sk?{hot:false,memo:`穴党。残した馬は${z.sv.join('、')||'なし'}番。乗りたい穴馬がいないので見送り。`}:{axisNums:String(z.ax),hot:true,betType:'三連複',betCombos:z.cmb,betAmount:z.pt*100,memo:`穴党。残した馬は${z.sv.join('、')}番。その中の穴馬${h.name}${z.p(z.ax)===null?'':`（シミュの3着内${Math.round(z.p(z.ax)*100)}%）`}を軸。`},q=takeBet(r,{...o,_form:true});if(q.e)anMsg=q.e;else{anMsg='';anSet(d.k,{...anOf(d.k),saved:true});toast(sk?'見送りを控えました':'買い目を控えました')}render(true)}
 /* ---- エラーに気づく仕組み ---- */
-const EK='kdb-errs',NK='kdb-nopart',VER='v37',FIRST='2027-01-01';
+const EK='kdb-errs',NK='kdb-nopart',VER='v38',FIRST='2027-01-01';
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function logErr(m){m=String(m||'').slice(0,300);if(!m||/ResizeObserver|^Script error/.test(m))return;const a=J(store.get(EK),[]);if(a[0]?.m===m)return;a.unshift({t:new Date().toLocaleString('ja-JP'),v:VER,m});store.set(EK,JSON.stringify(a.slice(0,8)))}
 addEventListener('error',e=>logErr(e.message?`${e.message}（${e.lineno||'?'}行）`:''));addEventListener('unhandledrejection',e=>logErr(e.reason?.message||e.reason));
@@ -1304,7 +1304,7 @@ setZ(store.get(ZK)||1);tick();setInterval(tick,15000);
 (async()=>{base=J($('#seed').textContent,{races:[],courses:[]});origin='seed';
   try{const r=await fetch(FILE,{cache:'no-cache'});if(!r.ok)throw 0;const o=await r.json();if(!Array.isArray(o.races)||!Array.isArray(o.courses))throw 0;base=o;origin='net'}catch{}
   merge();render();
-  (async()=>{(await idbAll('sim')).forEach(c=>{if(c?.k)SIM[c.k]=c});await arcFix();await arcSave();homeOld();if(/^#\/(past|sim)$/.test(location.hash))render(true);await simSync();homeOld();navigator.storage?.persist?.()})().catch(x=>{logErr('過去のレースの置き場所：'+x.message);simSync()});
+  (async()=>{(await idbAll('sim')).forEach(c=>{if(c?.k)SIM[c.k]=c});await arcFix();await arcSave();homeOld();if(location.hash==='#/past')render(true);else simShow('');await simSync();homeOld();navigator.storage?.persist?.()})().catch(x=>{logErr('過去のレースの置き場所：'+x.message);simSync()});
   if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('keiba-db-sw.js').catch(()=>{})})();
 </script>
 </body>
